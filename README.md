@@ -1,218 +1,70 @@
-# 🚀 Layer1 Blockchain - Zero Cost Ethereum-Compatible
+# Layer1 Token Demo
 
-A complete Layer 1 blockchain implementation using Hardhat, featuring a custom token and web interface.
+A small local Ethereum-compatible project built with Hardhat. It contains an ERC-20-style token, a deployment script, a six-case test suite and a static browser dashboard that reads token data and sends transfers through MetaMask.
 
-## ✨ Features
+## What is included
 
-- **Ethereum-Compatible**: Full EVM support
-- **Zero Cost**: Runs on local network
-- **Custom Token**: ERC-20 compatible token
-- **Web Interface**: Beautiful dashboard for interaction
-- **MetaMask Integration**: Connect your wallet
-- **Real-time Stats**: Live blockchain data
+- **`SimpleToken`**: fixed 1,000,000 L1T supply minted to the deployer, with `transfer`, `approve`, `transferFrom`, `Transfer` and `Approval` events, and balance/allowance checks.
+- **Deployment script**: deploys the token on the local Hardhat network.
+- **Test suite**: 6 Hardhat tests covering supply, transfers, events, approvals, delegated transfers and failure cases.
+- **Dashboard**: a single `index.html` page that connects to MetaMask, displays token information and sends transfers.
+- **CI**: GitHub Actions runs `npm test` on Node.js 20.
 
-## 🛠️ Technology Stack
+This is a compact learning demo, not a production token or a full ERC-20 implementation.
 
-- **Hardhat**: Development framework
-- **Solidity**: Smart contracts
-- **Ethers.js**: Blockchain interaction
-- **HTML/CSS/JS**: Frontend interface
-- **MetaMask**: Wallet integration
+## Requirements
 
-## 🚀 Quick Start
+- Node.js 18 or newer (CI uses Node.js 20)
+- npm
+- MetaMask (only for the browser dashboard)
 
-### 1. Install Dependencies
+## Quick start
+
 ```bash
 npm install
+npm test
 ```
 
-### 2. Start Local Blockchain
+To run the local chain and dashboard:
+
 ```bash
 npx hardhat node
 ```
-This starts a local Ethereum network on `http://127.0.0.1:8545`
 
-### 3. Deploy Smart Contracts
-In a new terminal:
+In a second terminal:
+
 ```bash
 npx hardhat run scripts/deploy.js --network localhost
-```
-
-### 4. Open Web Interface
-```bash
 python3 -m http.server 3000
 ```
-Then open `http://localhost:3000` in your browser.
 
-## 📋 Setup Instructions
+Open `http://localhost:3000`, add the local network in MetaMask (`http://127.0.0.1:8545`, chain ID 1337, currency ETH) and connect an account funded by the local node. If the deployed address differs, update `tokenAddress` in `index.html`.
 
-### Prerequisites
-- Node.js (v14 or higher)
-- Python 3 (for local server)
-- MetaMask browser extension
+## Tests
 
-### Step-by-Step Setup
-
-1. **Clone and Install**
-   ```bash
-   git clone <your-repo>
-   cd layer1-blockchain
-   npm install
-   ```
-
-2. **Start Hardhat Network**
-   ```bash
-   npx hardhat node
-   ```
-   Keep this terminal open - it's your blockchain!
-
-3. **Deploy Contracts**
-   Open a new terminal:
-   ```bash
-   npx hardhat run scripts/deploy.js --network localhost
-   ```
-   Copy the contract address from the output.
-
-4. **Update Contract Address**
-   Edit `index.html` and replace the token address:
-   ```javascript
-   const tokenAddress = 'YOUR_DEPLOYED_ADDRESS_HERE';
-   ```
-
-5. **Start Web Server**
-   ```bash
-   python3 -m http.server 3000
-   ```
-
-6. **Open in Browser**
-   Go to `http://localhost:3000`
-
-## 🔧 Configuration
-
-### Network Settings
-- **Chain ID**: 1337
-- **RPC URL**: http://127.0.0.1:8545
-- **Currency**: ETH (test)
-
-### MetaMask Setup
-1. Open MetaMask
-2. Click "Add Network"
-3. Enter the network details above
-4. Connect to the network
-
-## 📊 Smart Contracts
-
-### SimpleToken Contract
-- **Name**: Layer1 Token
-- **Symbol**: L1T
-- **Decimals**: 18
-- **Total Supply**: 1,000,000 tokens
-- **Features**: Transfer, Approve, TransferFrom
-
-## 🌐 Web Interface Features
-
-- **Wallet Connection**: Connect MetaMask
-- **Token Information**: View token details
-- **Transfer Tokens**: Send tokens to other addresses
-- **Blockchain Stats**: Live network data
-- **Real-time Updates**: Automatic balance refresh
-
-## 🧪 Testing
-
-### Run Tests
 ```bash
-npx hardhat test
+npm test
 ```
 
-### Compile Contracts
-```bash
-npx hardhat compile
+The suite in `test/simpleToken.test.js` checks:
+
+- initial supply, name, symbol and decimals
+- transfers and the emitted `Transfer` event
+- rejection of transfers above the sender balance
+- approvals and the emitted `Approval` event
+- `transferFrom` by an approved spender
+- rejection of `transferFrom` above the allowance
+
+## Project layout
+
+```
+contracts/SimpleToken.sol   Token contract
+scripts/deploy.js           Local deployment script
+test/                       Hardhat tests
+index.html                  Static MetaMask dashboard
+hardhat.config.js           Hardhat configuration
 ```
 
-### Verify Contracts
-```bash
-npx hardhat verify --network localhost <CONTRACT_ADDRESS>
-```
+## License
 
-## 📁 Project Structure
-
-```
-layer1-blockchain/
-├── contracts/          # Smart contracts
-│   └── SimpleToken.sol
-├── scripts/            # Deployment scripts
-│   └── deploy.js
-├── test/               # Test files
-├── hardhat.config.js   # Hardhat configuration
-├── index.html          # Web interface
-└── README.md          # This file
-```
-
-## 🔒 Security Features
-
-- **Input Validation**: All inputs are validated
-- **Safe Math**: Overflow protection
-- **Access Control**: Proper permission checks
-- **Event Logging**: All transactions logged
-
-## 🚀 Deployment Options
-
-### Local Development
-- Hardhat Network (default)
-- Ganache
-- Anvil
-
-### Testnet Deployment
-- Goerli Testnet
-- Sepolia Testnet
-- Polygon Mumbai
-
-### Mainnet Deployment
-- Ethereum Mainnet
-- Polygon
-- BSC
-
-## 📈 Performance
-
-- **Block Time**: ~1 second
-- **Gas Limit**: 30,000,000
-- **TPS**: ~15-20 transactions/second
-- **Finality**: Immediate (local network)
-
-## 🛠️ Customization
-
-### Add New Features
-1. Create new contract in `contracts/`
-2. Update deployment script
-3. Add frontend interface
-4. Test thoroughly
-
-### Modify Token
-- Change name/symbol in `SimpleToken.sol`
-- Update total supply
-- Add new functions
-- Redeploy contracts
-
-## 📞 Support
-
-For issues and questions:
-- Check the logs in terminal
-- Verify MetaMask connection
-- Ensure contracts are deployed
-- Check network configuration
-
-## 🎯 Next Steps
-
-1. **Add More Contracts**: DEX, NFT, Staking
-2. **Improve UI**: Better design, animations
-3. **Add Tests**: Comprehensive test suite
-4. **Deploy to Testnet**: Real network deployment
-5. **Add Analytics**: Usage tracking
-
-## 📄 License
-
-MIT License - feel free to use and modify!
-
----
-
-**Happy Building! 🚀**
+MIT
